@@ -1,0 +1,13 @@
+diff --git a/src/main/resources/messages.yml b/src/main/resources/messages.yml
+index 4f2d8cf..77f5d9d 100644
+--- a/src/main/resources/messages.yml
++++ b/src/main/resources/messages.yml
+@@ -17,7 +17,7 @@ elo-stats:
+ # топ
+ top-header: "&#ffb703Топ %limit% по ELO"
+ top-empty: "&7Топ пока пуст."
+-top-format: "&#ffb703№%num% &f%player% &8— &f%elo% &7ELO"
++top-format: "&#ffb703№%num% &f%player% &8- &f%elo% &7ELO"
+ 
+ # админка
+ admin-give: "&aИгроку &f%player% &aдобавлено &f%amount% &aELO."

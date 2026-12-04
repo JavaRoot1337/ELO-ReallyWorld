@@ -1,0 +1,59 @@
+diff --git a/src/main/java/ru/javaroot/elo/Elo.java b/src/main/java/ru/javaroot/elo/Elo.java
+index e0bfd14..58a16cc 100644
+--- a/src/main/java/ru/javaroot/elo/Elo.java
++++ b/src/main/java/ru/javaroot/elo/Elo.java
+@@ -28,6 +28,7 @@ public final class Elo extends JavaPlugin {
+ 
+     private ScheduledTask topTask;
+     private ScheduledTask autosaveTask;
++    private volatile boolean stopping;
+ 
+     @Override
+     public void onEnable() {
+@@ -40,7 +41,7 @@ public final class Elo extends JavaPlugin {
+         try {
+             db.init();
+         } catch (SQLException ex) {
+-            getLogger().log(Level.SEVERE, "Failed to initialize database (" + cfg.db().type() + ")", ex);
++            getLogger().log(Level.SEVERE, "Не удалось инициализировать базу данных (" + cfg.db().type() + ")", ex);
+             getServer().getPluginManager().disablePlugin(this);
+             return;
+         }
+@@ -60,10 +61,12 @@ public final class Elo extends JavaPlugin {
+ 
+         startTimers();
+         exec.runAsync(repo::refreshTop);
++        getLogger().info("ELO включён");
+     }
+ 
+     @Override
+     public void onDisable() {
++        stopping = true;
+         if (exec != null) {
+             exec.cancelAll();
+         }
+@@ -76,15 +79,22 @@ public final class Elo extends JavaPlugin {
+         if (db != null) {
+             db.close();
+         }
++        getLogger().info("ELO выключен");
+     }
+ 
+-    private void reloadPlugin() {
++    private synchronized void reloadPlugin() {
++        if (stopping || !isEnabled()) {
++            return;
++        }
+         cfgLoad.load();
+         startTimers();
+         exec.runAsync(repo::refreshTop);
+     }
+ 
+-    private void startTimers() {
++    private synchronized void startTimers() {
++        if (stopping || !isEnabled()) {
++            return;
++        }
+         exec.cancel(topTask);
+         exec.cancel(autosaveTask);
+ 

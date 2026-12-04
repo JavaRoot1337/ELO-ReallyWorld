@@ -1,0 +1,38 @@
+diff --git a/src/main/java/ru/javaroot/elo/db/mdl/EloRow.java b/src/main/java/ru/javaroot/elo/db/mdl/EloRow.java
+index a73d47a..543c868 100644
+--- a/src/main/java/ru/javaroot/elo/db/mdl/EloRow.java
++++ b/src/main/java/ru/javaroot/elo/db/mdl/EloRow.java
+@@ -58,19 +58,19 @@ public final class EloRow {
+     }
+ 
+     public synchronized void recordWin(int delta, int min, int max) {
+-        elo = clamp(elo + delta, min, max);
++        elo = clamp((long) elo + delta, min, max);
+         kills++;
+         dirty = true;
+     }
+ 
+     public synchronized void recordLoss(int delta, int min, int max) {
+-        elo = clamp(elo - delta, min, max);
++        elo = clamp((long) elo - delta, min, max);
+         deaths++;
+         dirty = true;
+     }
+ 
+     public synchronized void addElo(int delta, int min, int max) {
+-        elo = clamp(elo + delta, min, max);
++        elo = clamp((long) elo + delta, min, max);
+         dirty = true;
+     }
+ 
+@@ -102,8 +102,8 @@ public final class EloRow {
+         return String.format(Locale.US, "%.1f", (double) kills / deaths);
+     }
+ 
+-    private static int clamp(int val, int min, int max) {
+-        return Math.max(min, Math.min(max, val));
++    private static int clamp(long val, int min, int max) {
++        return (int) Math.max(min, Math.min(max, val));
+     }
+ 
+     public record Snap(UUID uuid, String name, int elo, int kills, int deaths) {

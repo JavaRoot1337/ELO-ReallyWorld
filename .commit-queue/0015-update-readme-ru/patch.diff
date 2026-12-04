@@ -1,0 +1,51 @@
+diff --git a/READMERU.md b/READMERU.md
+index 1e06c5c..9097d2d 100644
+--- a/READMERU.md
++++ b/READMERU.md
+@@ -1,13 +1,13 @@
+ # ELO
+ 
+-Плагин PvP-рейтинга, рангов и таблицы лидеров для Paper и Folia `1.21–26.3`.
++Плагин PvP-рейтинга, рангов и таблицы лидеров для Paper и Folia `1.21-26.3`.
+ 
+ ## Совместимость
+ 
+ | Параметр | Значение |
+ | --- | --- |
+ | Ядро | Paper, Folia (`folia-supported: true`) |
+-| Minecraft | `1.21 – 26.3` |
++| Minecraft | `1.21 - 26.3` |
+ | Java | `21+` |
+ | Опционально | `PlaceholderAPI`, `Duels` |
+ 
+@@ -17,7 +17,7 @@
+ .\gradlew.bat shadowJar
+ ```
+ 
+-Итоговый JAR: `build/libs/ELO-26.2.0.jar`.
++Итоговый JAR: `build/libs/ELO-26.2.1.jar`.
+ 
+ ## Команды
+ 
+@@ -42,11 +42,11 @@
+ 
+ `plugins/ELO/config.yml`:
+ 
+-- `storage.type` — `sqlite` (WAL) или `mysql` (MySQL/MariaDB через HikariCP)
++- `storage.type` - `sqlite` (WAL) или `mysql` (MySQL/MariaDB через HikariCP)
+ - `elo-win`, `elo-loss`, `elo-default`, `elo-min`, `elo-max`
+-- `kill-cooldown-sec` — анти-фарм кулдаун (`0` — выкл)
+-- `only-duels` — учитывать только матчи Duels
+-- `ranks` и `default-rank` — цвета `&`, `&#RRGGBB`, `&RRGGBB`
++- `kill-cooldown-sec` - анти-фарм кулдаун (`0` - выкл)
++- `only-duels` - учитывать только матчи Duels
++- `ranks` и `default-rank` - цвета `&`, `&#RRGGBB`, `&RRGGBB`
+ 
+ ## Плейсхолдеры
+ 
+@@ -54,4 +54,4 @@
+ 
+ Топ: `%elo_top_name_<место>%`, `%elo_top_rating_<место>%`, `%elo_top_rank_<место>%`, `%elo_top_kills_<место>%`, `%elo_top_deaths_<место>%`, `%elo_top_kd_<место>%`
+ 
+-[English documentation](README.md)
++[История изменений](CHANGELOG.md) · [English documentation](README.md)

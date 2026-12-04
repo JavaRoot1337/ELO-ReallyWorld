@@ -1,0 +1,13 @@
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+new file mode 100644
+index 0000000..7024284
+--- /dev/null
++++ b/CHANGELOG.md
+@@ -0,0 +1,7 @@
++ELO 26.2.1 - Stability & Russian Logs (Paper & Folia)
++
++[+] Switched Txt color formatting directly to LegacyComponentSerializer without MiniMessage tag conversion.
++[+] Prevented integer overflow in EloRow rating updates and stale offline cache mutation in /elo give|take|set.
++[+] Moved /elo reload config loading to AsyncScheduler and added Paper 26.x API verification (compileModernJava).
++[/] Translated remaining Java console logs to Russian and replaced long dashes in messages.yml and docs.
++[+] ver - 1.21 - 26.3 (Paper / Folia, Java 21+)

@@ -1,0 +1,51 @@
+diff --git a/README.md b/README.md
+index 88627c8..783985d 100644
+--- a/README.md
++++ b/README.md
+@@ -1,13 +1,13 @@
+ # ELO
+ 
+-PvP ELO rating, rank thresholds, and leaderboard for Paper and Folia `1.21–26.3`.
++PvP ELO rating, rank thresholds, and leaderboard for Paper and Folia `1.21-26.3`.
+ 
+ ## Compatibility
+ 
+ | Parameter | Value |
+ | --- | --- |
+ | Core | Paper, Folia (`folia-supported: true`) |
+-| Minecraft | `1.21 – 26.3` |
++| Minecraft | `1.21 - 26.3` |
+ | Java | `21+` |
+ | Optional | `PlaceholderAPI`, `Duels` |
+ 
+@@ -17,7 +17,7 @@ PvP ELO rating, rank thresholds, and leaderboard for Paper and Folia `1.21–26.
+ .\gradlew.bat shadowJar
+ ```
+ 
+-Output JAR: `build/libs/ELO-26.2.0.jar`.
++Output JAR: `build/libs/ELO-26.2.1.jar`.
+ 
+ ## Commands
+ 
+@@ -42,11 +42,11 @@ Output JAR: `build/libs/ELO-26.2.0.jar`.
+ 
+ `plugins/ELO/config.yml`:
+ 
+-- `storage.type` — `sqlite` (WAL) or `mysql` (MySQL/MariaDB via HikariCP)
++- `storage.type` - `sqlite` (WAL) or `mysql` (MySQL/MariaDB via HikariCP)
+ - `elo-win`, `elo-loss`, `elo-default`, `elo-min`, `elo-max`
+-- `kill-cooldown-sec` — anti-farm cooldown (`0` disables)
+-- `only-duels` — count only Duels matches
+-- `ranks` & `default-rank` — `&` and `&#RRGGBB` / `&RRGGBB` formatting
++- `kill-cooldown-sec` - anti-farm cooldown (`0` disables)
++- `only-duels` - count only Duels matches
++- `ranks` & `default-rank` - `&` and `&#RRGGBB` / `&RRGGBB` formatting
+ 
+ ## Placeholders
+ 
+@@ -54,4 +54,4 @@ Personal: `%elo_rating%`, `%elo_rank%`, `%elo_kills%`, `%elo_deaths%`, `%elo_kd%
+ 
+ Leaderboard: `%elo_top_name_<pos>%`, `%elo_top_rating_<pos>%`, `%elo_top_rank_<pos>%`, `%elo_top_kills_<pos>%`, `%elo_top_deaths_<pos>%`, `%elo_top_kd_<pos>%`
+ 
+-[Русская документация](READMERU.md)
++[Changelog](CHANGELOG.md) · [Русская документация](READMERU.md)

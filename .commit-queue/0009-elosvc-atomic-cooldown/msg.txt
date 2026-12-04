@@ -1,0 +1,1 @@
+make kill cooldown check atomic

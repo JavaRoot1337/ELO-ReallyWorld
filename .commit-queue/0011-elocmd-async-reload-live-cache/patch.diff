@@ -1,0 +1,66 @@
+diff --git a/src/main/java/ru/javaroot/elo/cmd/EloCmd.java b/src/main/java/ru/javaroot/elo/cmd/EloCmd.java
+index 5981631..e2b8b69 100644
+--- a/src/main/java/ru/javaroot/elo/cmd/EloCmd.java
++++ b/src/main/java/ru/javaroot/elo/cmd/EloCmd.java
+@@ -69,11 +69,14 @@ public final class EloCmd {
+                 .then(Commands.literal("reload")
+                         .requires(s -> s.getSender().hasPermission(PERM_ADMIN))
+                         .executes(ctx -> {
++                            CommandSender snd = ctx.getSource().getSender();
+                             long start = System.currentTimeMillis();
+-                            reloadTask.run();
+-                            long ms = System.currentTimeMillis() - start;
+-                            Txt.send(ctx.getSource().getSender(), cfgLoad.msg().adminReload(),
+-                                    Txt.text("%ms%", ms));
++                            exec.runAsync(() -> {
++                                reloadTask.run();
++                                long ms = System.currentTimeMillis() - start;
++                                exec.runAtSender(snd, () -> Txt.send(snd, cfgLoad.msg().adminReload(),
++                                        Txt.text("%ms%", ms)));
++                            });
+                             return Command.SINGLE_SUCCESS;
+                         }))
+                 .then(adminModify("give", Action.GIVE))
+@@ -154,30 +157,33 @@ public final class EloCmd {
+     }
+ 
+     private void modifyPlayer(CommandSender snd, String targetName, int amount, Action action) {
+-        repo.findProfile(targetName).thenAccept(row -> exec.runAtSender(snd, () -> {
++        repo.findProfile(targetName).thenAccept(row -> {
+             Msg msg = cfgLoad.msg();
+             if (row == null) {
+-                Txt.send(snd, msg.playerNotFound(), Txt.text("%player%", targetName));
++                exec.runAtSender(snd, () -> Txt.send(snd, msg.playerNotFound(), Txt.text("%player%", targetName)));
+                 return;
+             }
++            EloRow live = repo.getCached(row.uuid());
++            EloRow target = live != null ? live : row;
+             String template = switch (action) {
+                 case GIVE -> {
+-                    svc.giveElo(row, amount);
++                    svc.giveElo(target, amount);
+                     yield msg.adminGive();
+                 }
+                 case TAKE -> {
+-                    svc.takeElo(row, amount);
++                    svc.takeElo(target, amount);
+                     yield msg.adminTake();
+                 }
+                 case SET -> {
+-                    svc.setElo(row, amount);
++                    svc.setElo(target, amount);
+                     yield msg.adminSet();
+                 }
+             };
+-            Txt.send(snd, template,
+-                    Txt.text("%player%", row.name()),
+-                    Txt.text("%amount%", amount));
+-        }));
++            String name = target.name();
++            exec.runAtSender(snd, () -> Txt.send(snd, template,
++                    Txt.text("%player%", name),
++                    Txt.text("%amount%", amount)));
++        });
+     }
+ 
+     private void sendStats(CommandSender snd, EloRow row) {

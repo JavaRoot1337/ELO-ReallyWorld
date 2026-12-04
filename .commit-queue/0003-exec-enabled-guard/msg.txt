@@ -1,0 +1,1 @@
+guard scheduler calls when plugin disabled

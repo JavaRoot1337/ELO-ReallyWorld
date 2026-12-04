@@ -1,0 +1,26 @@
+diff --git a/src/main/java/ru/javaroot/elo/svc/EloSvc.java b/src/main/java/ru/javaroot/elo/svc/EloSvc.java
+index a85624d..5ab589c 100644
+--- a/src/main/java/ru/javaroot/elo/svc/EloSvc.java
++++ b/src/main/java/ru/javaroot/elo/svc/EloSvc.java
+@@ -90,12 +90,15 @@ public final class EloSvc {
+         long now = clock.getAsLong();
+         long cdMs = cdSec * 1000L;
+         KillPair pair = new KillPair(killer, victim);
+-        Long prev = killCooldowns.get(pair);
+-        if (prev != null && (now - prev) < cdMs) {
+-            return true;
+-        }
+-        killCooldowns.put(pair, now);
+-        return false;
++        boolean[] blocked = {false};
++        killCooldowns.compute(pair, (k, prev) -> {
++            if (prev != null && (now - prev) < cdMs) {
++                blocked[0] = true;
++                return prev;
++            }
++            return now;
++        });
++        return blocked[0];
+     }
+ 
+     private record KillPair(UUID killer, UUID victim) {

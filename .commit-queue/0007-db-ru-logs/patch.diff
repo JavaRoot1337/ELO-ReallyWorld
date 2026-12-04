@@ -1,0 +1,35 @@
+diff --git a/src/main/java/ru/javaroot/elo/db/Db.java b/src/main/java/ru/javaroot/elo/db/Db.java
+index e145d8e..1a25506 100644
+--- a/src/main/java/ru/javaroot/elo/db/Db.java
++++ b/src/main/java/ru/javaroot/elo/db/Db.java
+@@ -43,7 +43,7 @@ public final class Db {
+ 
+     private HikariDataSource createSqlitePool() throws SQLException {
+         if (!dataDir.exists() && !dataDir.mkdirs()) {
+-            throw new SQLException("Failed to create plugin data directory: " + dataDir);
++            throw new SQLException("Не удалось создать папку данных плагина: " + dataDir);
+         }
+         File dbFile = new File(dataDir, "elo.db");
+         HikariConfig hc = new HikariConfig();
+@@ -149,7 +149,7 @@ public final class Db {
+         try (Statement st = conn.createStatement(); ResultSet rs = st.executeQuery(check)) {
+             if (!rs.next()) return;
+         } catch (SQLException ex) {
+-            log.log(Level.WARNING, "Failed to check legacy players table", ex);
++            log.log(Level.WARNING, "Не удалось проверить старую таблицу players", ex);
+             return;
+         }
+ 
+@@ -160,10 +160,10 @@ public final class Db {
+             ps.setLong(1, System.currentTimeMillis());
+             int migrated = ps.executeUpdate();
+             if (migrated > 0) {
+-                log.info("Migrated " + migrated + " player rows from legacy players table");
++                log.info("Перенесено записей из старой таблицы players: " + migrated);
+             }
+         } catch (SQLException ex) {
+-            log.log(Level.WARNING, "Failed to migrate rows from legacy players table", ex);
++            log.log(Level.WARNING, "Не удалось перенести строки из старой таблицы players", ex);
+         }
+     }
+ 

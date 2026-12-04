@@ -1,0 +1,26 @@
+diff --git a/src/main/java/ru/javaroot/elo/hook/HookReg.java b/src/main/java/ru/javaroot/elo/hook/HookReg.java
+index 075120d..8d70b71 100644
+--- a/src/main/java/ru/javaroot/elo/hook/HookReg.java
++++ b/src/main/java/ru/javaroot/elo/hook/HookReg.java
+@@ -30,17 +30,17 @@ public final class HookReg {
+         if (pm.isPluginEnabled("PlaceholderAPI")) {
+             papi = new PapiHook(plug, repo, svc);
+             papi.register();
+-            log.info("Hooked into PlaceholderAPI");
++            log.info("Подключена интеграция PlaceholderAPI");
+         }
+ 
+         if (pm.isPluginEnabled("Duels")) {
+             if (DuelHook.register(plug, cfgLoad, svc)) {
+-                log.info("Hooked into Duels");
++                log.info("Подключена интеграция Duels");
+             } else {
+-                log.warning("Duels detected, but MatchEndEvent class was not found");
++                log.warning("Обнаружен Duels, но не найден класс MatchEndEvent");
+             }
+         } else if (cfgLoad.cfg().onlyDuels()) {
+-            log.warning("only-duels is enabled, but Duels plugin is not installed");
++            log.warning("Включён режим only-duels, но плагин Duels не установлен");
+         }
+     }
+ 

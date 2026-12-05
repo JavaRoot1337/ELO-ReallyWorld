@@ -19,14 +19,17 @@ public final class Exec {
     }
 
     public void runAsync(Runnable task) {
+        if (!plug.isEnabled()) return;
         Bukkit.getAsyncScheduler().runNow(plug, st -> task.run());
     }
 
     public void runGlobal(Runnable task) {
+        if (!plug.isEnabled()) return;
         Bukkit.getGlobalRegionScheduler().run(plug, st -> task.run());
     }
 
     public void runAtEntity(Entity ent, Runnable task) {
+        if (!plug.isEnabled()) return;
         ent.getScheduler().run(plug, st -> task.run(), null);
     }
 
@@ -39,11 +42,16 @@ public final class Exec {
     }
 
     public ScheduledTask runAsyncTimer(Runnable task, long delaySec, long periodSec) {
+        if (!plug.isEnabled()) return null;
         long safeDelay = Math.max(1L, delaySec);
         long safePeriod = Math.max(1L, periodSec);
         ScheduledTask st = Bukkit.getAsyncScheduler().runAtFixedRate(
                 plug,
-                ignored -> task.run(),
+                ignored -> {
+                    if (plug.isEnabled()) {
+                        task.run();
+                    }
+                },
                 safeDelay,
                 safePeriod,
                 TimeUnit.SECONDS

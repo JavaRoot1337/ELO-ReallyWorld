@@ -1,1 +1,0 @@
-parse legacy hex colors without minimessage

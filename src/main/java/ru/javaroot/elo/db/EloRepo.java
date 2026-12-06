@@ -44,13 +44,15 @@ public final class EloRepo {
 
         return gate.thenApplyAsync(ignored -> {
             EloRow row = null;
+            boolean loadFailed = false;
             try {
                 row = db.findByUuid(uuid);
             } catch (SQLException ex) {
-                log.log(Level.SEVERE, "Failed to load ELO profile for " + uuid, ex);
+                loadFailed = true;
+                log.log(Level.SEVERE, "Не удалось загрузить ELO-профиль " + uuid, ex);
             }
             if (row == null) {
-                row = new EloRow(uuid, name, cfgGet.get().eloDefault(), 0, 0, true, false);
+                row = new EloRow(uuid, name, cfgGet.get().eloDefault(), 0, 0, !loadFailed, loadFailed);
             } else {
                 row.updateName(name);
             }
@@ -81,7 +83,7 @@ public final class EloRepo {
             try {
                 return db.findByName(name);
             } catch (SQLException ex) {
-                log.log(Level.WARNING, "Failed to lookup ELO profile for " + name, ex);
+                log.log(Level.WARNING, "Не удалось найти ELO-профиль игрока " + name, ex);
                 return null;
             }
         }, async);
@@ -129,7 +131,7 @@ public final class EloRepo {
                 CompletableFuture.allOf(inflight.toArray(new CompletableFuture[0]))
                         .get(5, TimeUnit.SECONDS);
             } catch (Exception ex) {
-                log.log(Level.WARNING, "Timed out waiting for pending saves during shutdown", ex);
+                log.log(Level.WARNING, "Таймаут ожидания сохранения профилей при остановке", ex);
             }
         }
 
@@ -147,7 +149,7 @@ public final class EloRepo {
             List<TopRow> rows = db.fetchTop(limit);
             topCache.set(rows);
         } catch (SQLException ex) {
-            log.log(Level.WARNING, "Failed to refresh ELO leaderboard", ex);
+            log.log(Level.WARNING, "Не удалось обновить топ игроков ELO", ex);
         }
     }
 
@@ -161,7 +163,7 @@ public final class EloRepo {
             row.markSaved();
         } catch (SQLException ex) {
             row.markSaveFailed();
-            log.log(Level.SEVERE, "Failed to save ELO profile " + snap.uuid(), ex);
+            log.log(Level.SEVERE, "Не удалось сохранить ELO-профиль " + snap.uuid(), ex);
         }
     }
 

@@ -23,8 +23,6 @@ public final class CfgLoad {
     }
 
     public void load() {
-        plug.saveDefaultConfig();
-        plug.reloadConfig();
         YamlConfiguration rawCfg = loadWithDefaults("config.yml");
         YamlConfiguration rawMsg = loadWithDefaults("messages.yml");
 
@@ -54,7 +52,7 @@ public final class CfgLoad {
                 yaml.setDefaults(def);
             }
         } catch (Exception ex) {
-            plug.getLogger().warning("Failed to read bundled defaults for " + name + ": " + ex.getMessage());
+            plug.getLogger().warning("Не удалось прочитать стандартный ресурс " + name + ": " + ex.getMessage());
         }
         return yaml;
     }
@@ -87,7 +85,7 @@ public final class CfgLoad {
                         ranks.put(score, val);
                     }
                 } catch (NumberFormatException ignored) {
-                    plug.getLogger().warning("Invalid rank threshold in config.yml: " + key);
+                    plug.getLogger().warning("Некорректный порог ранга в config.yml: " + key);
                 }
             }
         }

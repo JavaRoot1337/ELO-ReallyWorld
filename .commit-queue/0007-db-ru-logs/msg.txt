@@ -1,1 +1,0 @@
-translate database logs to russian
